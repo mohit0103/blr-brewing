@@ -726,3 +726,16 @@ html.lenis, html.lenis body { height: auto; }
 .g-points span { color: var(--ink-2); font-size: 15px; }
 .groups-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
 @media (prefers-reduced-motion: reduce) { .liquid-cards li, .g-1, .g-2 { transform: none; } }
+
+/* concept-redesign notice */
+:root { --concept-h: 34px; }
+.concept { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 0 4px; min-height: var(--concept-h); margin: 0; padding: calc(env(safe-area-inset-top, 0px) + 4px) var(--gut-r) 4px var(--gut); background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.3; text-align: center; flex-wrap: wrap; }
+.concept b { color: var(--sun); font-weight: 700; }
+.concept a { color: inherit; text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; }
+.hdr { top: calc(12px + var(--concept-h) + env(safe-area-inset-top, 0px)); transition: transform .5s var(--ease), top .35s var(--ease); }
+.hdr.is-solid { top: calc(12px + env(safe-area-inset-top, 0px)); }
+.hero { margin-top: 0; }
+@media (max-width: 640px) { .concept-long { display: none; } }
+
+/* a dimmed pub must not show before its reveal has run */
+.pub.rv:not(.rv-in) { opacity: 0; }
